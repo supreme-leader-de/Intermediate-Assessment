@@ -1,0 +1,10 @@
+# Data folders
+data/
+logs/
+
+# Python
+venv/
+__pycache__/
+*.pyc
+
+
