@@ -1,0 +1,8 @@
+pyspark==3.5.0
+pandas==2.1.0
+psycopg2-binary
+pytest
+python-dotenv
+pyyaml
+jupyterlab
+delta-spark==3.0.0

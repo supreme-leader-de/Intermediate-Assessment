@@ -1,0 +1,15 @@
+# Ignore entire data folder
+data/
+
+# Extra safety (optional but good)
+*.parquet
+*.csv
+
+# Python
+__pycache__/
+*.pyc
+venv/
+.env
+
+# Logs
+*.log

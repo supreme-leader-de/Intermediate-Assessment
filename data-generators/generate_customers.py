@@ -34,7 +34,7 @@ for _, row in updates.iterrows():
     change_date = datetime(2026,1,1)
     row["is_current"] = False
     row["effective_to"] = change_date.strftime("%Y-%m-%d")
-    scd_records.append(row)
+    scd_records.append(row.tolist())
 
     scd_records.append([
         row["customer_id"],
@@ -47,6 +47,6 @@ for _, row in updates.iterrows():
     ])
 
 df = pd.concat([df, pd.DataFrame(scd_records, columns=df.columns)])
-df.to_csv("../data/raw/customers.csv", index=False)
+df.to_csv("data/raw/customers.csv", index=False)
 
 print("Generated 50K customers + SCD records.")
