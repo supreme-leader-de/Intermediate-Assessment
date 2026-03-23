@@ -1,0 +1,39 @@
+# Python virtual environment
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.env
+.env.*
+
+tools/
+
+#Generated / pipeline output data
+data/bronze/
+data/silver/
+data/gold/
+data/fraud/
+
+data/raw/*.csv
+data/raw/logs/
+data/raw/streaming_batches/
+
+#Spark Structured Streaming checkpoints
+checkpoints/
+
+spark-warehouse/
+warehouse/tmp_export_*/
+
+#Docker-cp artifact nested project folder
+project/
+
+#Logs
+*.log
+
+.vscode/
+.idea/
+
+.DS_Store
+Thumbs.db

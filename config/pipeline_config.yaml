@@ -1,0 +1,29 @@
+paths:
+  raw: "project/data/raw"
+  bronze: "project/data/bronze"
+  silver: "project/data/silver"
+  gold: "project/data/gold"
+  fraud: "project/data/fraud"
+  streaming: "project/data/raw/streaming_batches"
+
+warehouse:
+  connection:
+    url: "jdbc:postgresql://postgres:5432/warehouse_db"
+    user: "admin"
+    password: "password123"
+    driver: "org.postgresql.Driver"
+
+streaming:
+  # Path for Structured Streaming to track progress
+  checkpoint_location: "project/checkpoints/streaming_transactions"
+  output_path: "project/data/gold/streaming_aggregates"
+  # How long to wait for late-arriving data (from your generator logic)
+  watermark_delay: "10 minutes"
+  window_duration: "1 minute"
+  trigger_processing_time: "5 seconds"
+
+fraud_detection:
+  # These values allow you to "tune" detection without changing code
+  high_amount_threshold: 5000.0  # From your transaction generator logic
+  suspicious_channels: ["Store"] 
+  alert_output_path: "data/fraud/alerts"

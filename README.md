@@ -240,12 +240,38 @@ PRs without documentation will not be evaluated.
 project/
 ├── config/
 ├── ingestion/
-├── spark_jobs/
+├── spark-jobs/
 ├── warehouse/
 ├── streaming/
 ├── fraud/
 ├── data/
 └── README.md
+
+## 📌 Quick Run (local)
+1. Create Python environment and install requirements:
+   - `python -m venv .venv`
+   - `.venv\Scripts\activate` (Windows)
+   - `pip install pandas pyarrow pyspark pyyaml`
+2. Generate raw data (if not already):
+   - `python data-generators\generate_customers.py`
+   - `python data-generators\generate_products.py`
+   - `python data-generators\generate_transactions.py`
+   - `python data-generators\generate_logs.py`
+   - `python data-generators\generate_streaming_batches.py`
+3. Ingest raw to bronze:
+   - `python ingestion\ingest.py`
+4. Run Spark transformations (silver/gold):
+   - `python spark-jobs\transform.py`
+5. Run fraud detection:
+   - `python fraud\detect.py`
+6. Run streaming demo:
+   - `python streaming\streaming_job.py`
+
+## 🧭 Notes
+- Bronze data is stored under `data/bronze`.
+- Silver data: `data/silver`.
+- Gold analytic outputs: `data/gold`.
+- Fraud outputs: `data/fraud`.
 
 
 You may improve this structure if justified.

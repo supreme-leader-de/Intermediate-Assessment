@@ -1,0 +1,36 @@
+version: '3.8'
+
+services:
+  spark-master:
+    image: docker.io/bitnamilegacy/spark:3.5.5
+    environment:
+      - SPARK_MODE=master
+    ports:
+      - "8080:8080"   # Spark Web UI
+      - "7077:7077"   # Spark master port for spark-submit
+    volumes:
+      - .:/opt/bitnami/spark/project  # project root mounted inside container
+
+  spark-worker:
+    image: docker.io/bitnamilegacy/spark:3.5.5
+    environment:
+      - SPARK_MODE=worker
+      - SPARK_MASTER_URL=spark://spark-master:7077
+    depends_on:
+      - spark-master
+    volumes:
+      - .:/opt/bitnami/spark/project  # same mount so worker can access data/
+
+  postgres:
+    image: docker.io/library/postgres:15
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: password123
+      POSTGRES_DB: warehouse_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data  # persistent warehouse storage
+
+volumes:
+  postgres_data:
