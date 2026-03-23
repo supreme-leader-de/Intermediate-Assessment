@@ -20,48 +20,45 @@ ORDER BY total_sales DESC
 LIMIT 5;
 
 ---------------------Customer Retention Rate---------------------
-WITH monthly_customers AS (
+WITH customer_monthly_presence AS (
     SELECT
-        DATE_TRUNC('month', ft.transaction_date) AS month,
-        dc.customer_id
+        dc.customer_id,
+        DATE_TRUNC('month', ft.transaction_date)::date AS activity_month
     FROM fact_transactions ft
     JOIN dim_customers dc
         ON ft.customer_sk = dc.customer_sk
-    GROUP BY month, dc.customer_id
+    GROUP BY dc.customer_id, activity_month
 ),
 
-retained_customers AS (
+customer_month_shift AS (
     SELECT
-        curr.month,
-        COUNT(DISTINCT curr.customer_id) AS retained_customers
-    FROM monthly_customers curr
-    JOIN monthly_customers prev
-        ON curr.customer_id = prev.customer_id
-        AND curr.month = prev.month + INTERVAL '1 month'
-    GROUP BY curr.month
-),
-
-total_customers AS (
-    SELECT
-        month,
-        COUNT(DISTINCT customer_id) AS total_customers
-    FROM monthly_customers
-    GROUP BY month
+        customer_id,
+        activity_month,
+        LAG(activity_month) OVER (
+            PARTITION BY customer_id
+            ORDER BY activity_month
+        ) AS previous_activity_month
+    FROM customer_monthly_presence
 )
 
 SELECT
-    t.month,
-    t.total_customers,
-    COALESCE(r.retained_customers, 0) AS retained_customers,
-    ROUND(
-        COALESCE(r.retained_customers, 0) * 100.0 / t.total_customers,
-        2
-    ) AS retention_rate
-FROM total_customers t
-LEFT JOIN retained_customers r
-    ON t.month = r.month
-ORDER BY t.month;
+    activity_month AS month,
+    COUNT(*) AS active_customer_count,
 
+    COUNT(*) FILTER (
+        WHERE previous_activity_month = (activity_month - INTERVAL '1 month')::date
+    ) AS retained_customer_count,
+
+    ROUND(
+        100.0 * COUNT(*) FILTER (
+            WHERE previous_activity_month = (activity_month - INTERVAL '1 month')::date
+        ) / NULLIF(COUNT(*), 0),
+        2
+    ) AS retention_percentage
+
+FROM customer_month_shift
+GROUP BY activity_month
+ORDER BY activity_month;
 --------------------- Regional Performance---------------------
 SELECT 
     c.region,
