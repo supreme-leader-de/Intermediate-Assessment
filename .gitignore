@@ -1,0 +1,32 @@
+# Virtual Environment
+venv/
+env/
+.venv/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Data outputs -
+data/bronze/
+data/silver/
+data/gold/
+data/raw/streaming_batches/
+
+# Logs
+logs/
+*.log
+
+# Large files
+*.parquet
+*.csv  
+
+# IDE / OS files
+.DS_Store
+.vscode/
+.idea/
+*.swp
+*.swo
+
