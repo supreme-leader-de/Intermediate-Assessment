@@ -1,0 +1,17 @@
+paths:
+  raw:
+    customers: "data/raw/customers.csv"
+    products: "data/raw/products.csv"
+    transactions: "data/raw/transactions.csv"
+  bronze: "data/bronze"
+  silver: "data/silver"
+  gold: "data/gold"
+
+spark:
+  app_name: "Intermediate_Assessment_Pipeline"
+  shuffle_partitions: 200
+  driver_memory: "4g"
+
+logging:
+  level: "INFO"
+  file: "logs/pipeline.log"

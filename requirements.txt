@@ -1,0 +1,7 @@
+# Core dependencies
+pyspark==3.5.1
+pandas==2.2.2
+PyYAML==6.0.2
+pyarrow==16.0.0
+great-expectations==0.18.0
+pytest==8.2.0

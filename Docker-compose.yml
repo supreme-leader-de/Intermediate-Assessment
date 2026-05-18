@@ -1,0 +1,15 @@
+version: '3.9'
+
+services:
+  spark:
+    build: .
+    container_name: intermediate-assessment-spark
+    volumes:
+      - .:/app
+      - ./data:/app/data
+      - ./logs:/app/logs
+    ports:
+      - "4040:4040"
+    stdin_open: true
+    tty: true
+    command: tail -f /dev/null
