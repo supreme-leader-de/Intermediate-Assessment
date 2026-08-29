@@ -1,0 +1,630 @@
+2026-08-27 16:49:18,029 | INFO | __main__ | Starting validation: customers
+2026-08-27 16:49:18,029 | INFO | __main__ | File exists: /home/puru-khedre/Desktop/Intermediate-Assessment/data/raw/customers.csv
+2026-08-27 16:49:18,194 | INFO | __main__ | Dataset loaded successfully | dataset=customers | records=60000 | columns=7
+2026-08-27 16:49:18,194 | INFO | __main__ | Schema validation passed: customers
+2026-08-27 16:49:18,200 | WARNING | __main__ | Null values detected | dataset=customers | nulls={'effective_to': 55000}
+2026-08-27 16:49:18,202 | INFO | __main__ | No completely empty records: customers
+2026-08-27 16:49:18,202 | INFO | __main__ | Validation PASSED: customers
+2026-08-27 16:49:18,202 | INFO | __main__ | Starting validation: products
+2026-08-27 16:49:18,202 | INFO | __main__ | File exists: /home/puru-khedre/Desktop/Intermediate-Assessment/data/raw/products.csv
+2026-08-27 16:49:18,214 | INFO | __main__ | Dataset loaded successfully | dataset=products | records=5000 | columns=4
+2026-08-27 16:49:18,214 | INFO | __main__ | Schema validation passed: products
+2026-08-27 16:49:18,215 | INFO | __main__ | No null values found: products
+2026-08-27 16:49:18,216 | INFO | __main__ | No completely empty records: products
+2026-08-27 16:49:18,216 | INFO | __main__ | Validation PASSED: products
+2026-08-27 16:49:18,216 | INFO | __main__ | Starting validation: transactions
+2026-08-27 16:49:18,216 | INFO | __main__ | File exists: /home/puru-khedre/Desktop/Intermediate-Assessment/data/raw/transactions.csv
+2026-08-27 16:49:18,476 | INFO | __main__ | Dataset loaded successfully | dataset=transactions | records=152000 | columns=7
+2026-08-27 16:49:18,476 | INFO | __main__ | Schema validation passed: transactions
+2026-08-27 16:49:18,481 | WARNING | __main__ | Null values detected | dataset=transactions | nulls={'channel': 2953}
+2026-08-27 16:49:18,484 | INFO | __main__ | No completely empty records: transactions
+2026-08-27 16:49:18,484 | INFO | __main__ | Validation PASSED: transactions
+2026-08-27 16:49:18,485 | INFO | __main__ | Starting validation: logs
+2026-08-27 16:49:18,485 | INFO | __main__ | File exists: /home/puru-khedre/Desktop/Intermediate-Assessment/data/logs/app_logs.json
+2026-08-27 16:49:48,069 | INFO | __main__ | Dataset loaded successfully | dataset=logs | records=1 | columns=100000
+2026-08-27 16:49:48,076 | INFO | __main__ | Schema validation passed: logs
+2026-08-27 16:49:48,120 | INFO | __main__ | No null values found: logs
+2026-08-27 16:49:48,134 | INFO | __main__ | No completely empty records: logs
+2026-08-27 16:49:48,134 | INFO | __main__ | Validation PASSED: logs
+2026-08-27 16:49:48,160 | INFO | __main__ | ============================================================
+2026-08-27 16:49:48,160 | INFO | __main__ | VALIDATION SUMMARY
+2026-08-27 16:49:48,160 | INFO | __main__ | ============================================================
+2026-08-27 16:49:48,160 | INFO | __main__ | customers       → PASS
+2026-08-27 16:49:48,160 | INFO | __main__ | products        → PASS
+2026-08-27 16:49:48,160 | INFO | __main__ | transactions    → PASS
+2026-08-27 16:49:48,160 | INFO | __main__ | logs            → PASS
+2026-08-27 16:49:48,160 | INFO | __main__ | ============================================================
+2026-08-27 16:51:36,653 | INFO | __main__ | Starting ingestion: customers
+2026-08-27 16:51:36,654 | INFO | reader | Reading CSV file: /home/puru-khedre/Desktop/Intermediate-Assessment/data/raw/customers.csv
+2026-08-27 16:51:36,802 | INFO | reader | CSV read successfully: 60000 records
+2026-08-27 16:51:36,802 | INFO | __main__ | Records read: 60000
+2026-08-27 16:51:36,803 | ERROR | __main__ | Ingestion failed: customers
+Traceback (most recent call last):
+  File "/home/puru-khedre/Desktop/Intermediate-Assessment/ingestion/main.py", line 47, in process_customers
+    validator = DataValidator(
+                ^^^^^^^^^^^^^^
+TypeError: DataValidator() takes no arguments
+2026-08-27 16:53:24,249 | INFO | __main__ | Starting ingestion: customers
+2026-08-27 16:53:24,249 | INFO | reader | Reading CSV file: /home/puru-khedre/Desktop/Intermediate-Assessment/data/raw/customers.csv
+2026-08-27 16:53:24,398 | INFO | reader | CSV read successfully: 60000 records
+2026-08-27 16:53:24,398 | INFO | __main__ | Records read: 60000
+2026-08-27 16:53:24,398 | INFO | validator | Starting dataframe validation: customers
+2026-08-27 16:53:24,399 | INFO | validator | Schema validation passed: customers
+2026-08-27 16:53:24,401 | WARNING | validator | Null values detected | dataset=customers | nulls={'effective_to': 55000}
+2026-08-27 16:53:24,402 | INFO | validator | No completely empty records: customers
+2026-08-27 16:53:24,402 | INFO | validator | Validation PASSED: customers
+2026-08-27 16:53:24,402 | INFO | __main__ | Validation result: {'dataset': 'customers', 'records': 60000, 'columns': 7, 'schema_valid': True, 'null_counts': {'effective_to': 55000}, 'empty_records': 0, 'is_valid': True}
+2026-08-27 16:53:24,464 | INFO | __main__ | Records written: 60000
+2026-08-27 16:53:24,464 | INFO | __main__ | Ingestion metrics: IngestionMetrics(dataset='customers', records_read=60000, records_written=60000, processing_time_seconds=0.2148580551147461, status='SUCCESS', timestamp='2026-08-27T16:53:24.464259')
+2026-08-27 16:53:24,464 | INFO | __main__ | Ingestion completed successfully: /home/puru-khedre/Desktop/Intermediate-Assessment/data/bronze/customers/customers.parquet
+2026-08-30 00:23:21,920 | INFO | __main__ | Starting ingestion: customers
+2026-08-30 00:23:21,920 | INFO | reader | Reading CSV file: /home/puru-khedre/Desktop/Intermediate-Assessment/data/raw/customers.csv
+2026-08-30 00:23:22,093 | INFO | reader | CSV read successfully: 60000 records
+2026-08-30 00:23:22,094 | INFO | __main__ | Records read: 60000
+2026-08-30 00:23:22,094 | INFO | validator | Starting dataframe validation: customers
+2026-08-30 00:23:22,094 | INFO | validator | Schema validation passed: customers
+2026-08-30 00:23:22,104 | WARNING | validator | Null values detected | dataset=customers | nulls={'effective_to': 55000}
+2026-08-30 00:23:22,106 | INFO | validator | No completely empty records: customers
+2026-08-30 00:23:22,106 | INFO | validator | Validation PASSED: customers
+2026-08-30 00:23:22,106 | INFO | __main__ | Validation result: {'dataset': 'customers', 'records': 60000, 'columns': 7, 'schema_valid': True, 'null_counts': {'effective_to': 55000}, 'empty_records': 0, 'is_valid': True}
+2026-08-30 00:23:22,194 | INFO | __main__ | Records written: 60000
+2026-08-30 00:23:22,195 | INFO | __main__ | Ingestion metrics: IngestionMetrics(dataset='customers', records_read=60000, records_written=60000, processing_time_seconds=0.2749168872833252, status='SUCCESS', timestamp='2026-08-30T00:23:22.195090')
+2026-08-30 00:23:22,195 | INFO | __main__ | Ingestion completed successfully: /home/puru-khedre/Desktop/Intermediate-Assessment/data/bronze/customers/customers.parquet
+2026-08-30 00:24:38,545 | INFO | __main__ | ========== INGESTION PIPELINE STARTED ==========
+2026-08-30 00:24:38,546 | INFO | __main__ | Starting ingestion: customers
+2026-08-30 00:24:38,546 | INFO | __main__ | Reading dataset: customers
+2026-08-30 00:24:38,546 | INFO | reader | Reading CSV file: /home/puru-khedre/Desktop/Intermediate-Assessment/data/raw/customers.csv
+2026-08-30 00:24:38,718 | INFO | reader | CSV read successfully: 60000 records
+2026-08-30 00:24:38,718 | INFO | __main__ | Records read for customers: 60000
+2026-08-30 00:24:38,718 | INFO | validator | Starting dataframe validation: customers
+2026-08-30 00:24:38,719 | INFO | validator | Schema validation passed: customers
+2026-08-30 00:24:38,722 | WARNING | validator | Null values detected | dataset=customers | nulls={'effective_to': 55000}
+2026-08-30 00:24:38,724 | INFO | validator | No completely empty records: customers
+2026-08-30 00:24:38,724 | INFO | validator | Validation PASSED: customers
+2026-08-30 00:24:38,724 | INFO | __main__ | Validation result for customers: {'dataset': 'customers', 'records': 60000, 'columns': 7, 'schema_valid': True, 'null_counts': {'effective_to': 55000}, 'empty_records': 0, 'is_valid': True}
+2026-08-30 00:24:38,804 | INFO | __main__ | Records written for customers: 60000
+2026-08-30 00:24:38,804 | INFO | __main__ | Ingestion metrics: IngestionMetrics(dataset='customers', records_read=60000, records_written=60000, processing_time_seconds=0.2587912082672119, status='SUCCESS', timestamp='2026-08-30T00:24:38.804929')
+2026-08-30 00:24:38,805 | INFO | __main__ | Ingestion completed successfully: /home/puru-khedre/Desktop/Intermediate-Assessment/data/bronze/customers/customers.parquet
+2026-08-30 00:24:38,805 | INFO | __main__ | Starting ingestion: products
+2026-08-30 00:24:38,805 | INFO | __main__ | Reading dataset: products
+2026-08-30 00:24:38,805 | INFO | reader | Reading CSV file: /home/puru-khedre/Desktop/Intermediate-Assessment/data/raw/products.csv
+2026-08-30 00:24:38,816 | INFO | reader | CSV read successfully: 5000 records
+2026-08-30 00:24:38,817 | INFO | __main__ | Records read for products: 5000
+2026-08-30 00:24:38,817 | INFO | validator | Starting dataframe validation: products
+2026-08-30 00:24:38,817 | INFO | validator | Schema validation passed: products
+2026-08-30 00:24:38,818 | INFO | validator | No null values found: products
+2026-08-30 00:24:38,818 | INFO | validator | No completely empty records: products
+2026-08-30 00:24:38,819 | INFO | validator | Validation PASSED: products
+2026-08-30 00:24:38,819 | INFO | __main__ | Validation result for products: {'dataset': 'products', 'records': 5000, 'columns': 4, 'schema_valid': True, 'null_counts': {}, 'empty_records': 0, 'is_valid': True}
+2026-08-30 00:24:38,830 | INFO | __main__ | Records written for products: 5000
+2026-08-30 00:24:38,830 | INFO | __main__ | Ingestion metrics: IngestionMetrics(dataset='products', records_read=5000, records_written=5000, processing_time_seconds=0.025487184524536133, status='SUCCESS', timestamp='2026-08-30T00:24:38.830826')
+2026-08-30 00:24:38,831 | INFO | __main__ | Ingestion completed successfully: /home/puru-khedre/Desktop/Intermediate-Assessment/data/bronze/products/products.parquet
+2026-08-30 00:24:38,831 | INFO | __main__ | Starting ingestion: transactions
+2026-08-30 00:24:38,831 | INFO | __main__ | Reading dataset: transactions
+2026-08-30 00:24:38,831 | INFO | reader | Reading CSV file: /home/puru-khedre/Desktop/Intermediate-Assessment/data/raw/transactions.csv
+2026-08-30 00:24:39,106 | INFO | reader | CSV read successfully: 152000 records
+2026-08-30 00:24:39,107 | INFO | __main__ | Records read for transactions: 152000
+2026-08-30 00:24:39,107 | INFO | validator | Starting dataframe validation: transactions
+2026-08-30 00:24:39,107 | INFO | validator | Schema validation passed: transactions
+2026-08-30 00:24:39,110 | WARNING | validator | Null values detected | dataset=transactions | nulls={'channel': 2953}
+2026-08-30 00:24:39,112 | INFO | validator | No completely empty records: transactions
+2026-08-30 00:24:39,112 | INFO | validator | Validation PASSED: transactions
+2026-08-30 00:24:39,112 | INFO | __main__ | Validation result for transactions: {'dataset': 'transactions', 'records': 152000, 'columns': 7, 'schema_valid': True, 'null_counts': {'channel': 2953}, 'empty_records': 0, 'is_valid': True}
+2026-08-30 00:24:39,238 | INFO | __main__ | Records written for transactions: 152000
+2026-08-30 00:24:39,238 | INFO | __main__ | Ingestion metrics: IngestionMetrics(dataset='transactions', records_read=152000, records_written=152000, processing_time_seconds=0.40744543075561523, status='SUCCESS', timestamp='2026-08-30T00:24:39.238792')
+2026-08-30 00:24:39,238 | INFO | __main__ | Ingestion completed successfully: /home/puru-khedre/Desktop/Intermediate-Assessment/data/bronze/transactions/transactions.parquet
+2026-08-30 00:24:39,239 | INFO | __main__ | Starting ingestion: logs
+2026-08-30 00:24:39,239 | INFO | __main__ | Reading dataset: logs
+2026-08-30 00:24:39,239 | INFO | reader | Reading JSON file: /home/puru-khedre/Desktop/Intermediate-Assessment/data/logs/app_logs.json
+2026-08-30 00:25:10,793 | INFO | reader | JSON read successfully: 1 records
+2026-08-30 00:25:10,793 | INFO | __main__ | Records read for logs: 1
+2026-08-30 00:25:10,793 | INFO | validator | Starting dataframe validation: logs
+2026-08-30 00:25:10,799 | INFO | validator | Schema validation passed: logs
+2026-08-30 00:25:10,841 | INFO | validator | No null values found: logs
+2026-08-30 00:25:10,856 | INFO | validator | No completely empty records: logs
+2026-08-30 00:25:10,856 | INFO | validator | Validation PASSED: logs
+2026-08-30 00:25:10,857 | INFO | __main__ | Validation result for logs: {'dataset': 'logs', 'records': 1, 'columns': 100000, 'schema_valid': True, 'null_counts': {}, 'empty_records': 0, 'is_valid': True}
+2026-08-30 01:48:19,023 | INFO | __main__ | ========== INGESTION PIPELINE STARTED ==========
+2026-08-30 01:48:19,023 | INFO | __main__ | Starting ingestion: customers
+2026-08-30 01:48:19,024 | INFO | __main__ | Reading dataset: customers
+2026-08-30 01:48:19,024 | INFO | reader | Reading CSV file: /home/puru-khedre/Desktop/Intermediate-Assessment/data/raw/customers.csv
+2026-08-30 01:48:19,172 | INFO | reader | CSV read successfully: 60000 records
+2026-08-30 01:48:19,173 | INFO | __main__ | Records read for customers: 60000
+2026-08-30 01:48:19,173 | INFO | validator | Starting dataframe validation: customers
+2026-08-30 01:48:19,173 | INFO | validator | Schema validation passed: customers
+2026-08-30 01:48:19,175 | WARNING | validator | Null values detected | dataset=customers | nulls={'effective_to': 55000}
+2026-08-30 01:48:19,176 | INFO | validator | No completely empty records: customers
+2026-08-30 01:48:19,176 | INFO | validator | Validation PASSED: customers
+2026-08-30 01:48:19,177 | INFO | __main__ | Validation result for customers: {'dataset': 'customers', 'records': 60000, 'columns': 7, 'schema_valid': True, 'null_counts': {'effective_to': 55000}, 'empty_records': 0, 'is_valid': True}
+2026-08-30 01:48:19,236 | INFO | __main__ | Records written for customers: 60000
+2026-08-30 01:48:19,236 | INFO | __main__ | Ingestion metrics: IngestionMetrics(dataset='customers', records_read=60000, records_written=60000, processing_time_seconds=0.21230268478393555, status='SUCCESS', timestamp='2026-08-30T01:48:19.236210')
+2026-08-30 01:48:19,236 | INFO | __main__ | Ingestion completed successfully: /home/puru-khedre/Desktop/Intermediate-Assessment/data/bronze/customers/customers.parquet
+2026-08-30 01:48:19,236 | INFO | __main__ | Starting ingestion: products
+2026-08-30 01:48:19,236 | INFO | __main__ | Reading dataset: products
+2026-08-30 01:48:19,236 | INFO | reader | Reading CSV file: /home/puru-khedre/Desktop/Intermediate-Assessment/data/raw/products.csv
+2026-08-30 01:48:19,244 | INFO | reader | CSV read successfully: 5000 records
+2026-08-30 01:48:19,244 | INFO | __main__ | Records read for products: 5000
+2026-08-30 01:48:19,244 | INFO | validator | Starting dataframe validation: products
+2026-08-30 01:48:19,244 | INFO | validator | Schema validation passed: products
+2026-08-30 01:48:19,245 | INFO | validator | No null values found: products
+2026-08-30 01:48:19,245 | INFO | validator | No completely empty records: products
+2026-08-30 01:48:19,246 | INFO | validator | Validation PASSED: products
+2026-08-30 01:48:19,246 | INFO | __main__ | Validation result for products: {'dataset': 'products', 'records': 5000, 'columns': 4, 'schema_valid': True, 'null_counts': {}, 'empty_records': 0, 'is_valid': True}
+2026-08-30 01:48:19,254 | INFO | __main__ | Records written for products: 5000
+2026-08-30 01:48:19,254 | INFO | __main__ | Ingestion metrics: IngestionMetrics(dataset='products', records_read=5000, records_written=5000, processing_time_seconds=0.017882108688354492, status='SUCCESS', timestamp='2026-08-30T01:48:19.254430')
+2026-08-30 01:48:19,254 | INFO | __main__ | Ingestion completed successfully: /home/puru-khedre/Desktop/Intermediate-Assessment/data/bronze/products/products.parquet
+2026-08-30 01:48:19,254 | INFO | __main__ | Starting ingestion: transactions
+2026-08-30 01:48:19,254 | INFO | __main__ | Reading dataset: transactions
+2026-08-30 01:48:19,255 | INFO | reader | Reading CSV file: /home/puru-khedre/Desktop/Intermediate-Assessment/data/raw/transactions.csv
+2026-08-30 01:48:19,432 | INFO | reader | CSV read successfully: 152000 records
+2026-08-30 01:48:19,432 | INFO | __main__ | Records read for transactions: 152000
+2026-08-30 01:48:19,432 | INFO | validator | Starting dataframe validation: transactions
+2026-08-30 01:48:19,432 | INFO | validator | Schema validation passed: transactions
+2026-08-30 01:48:19,434 | WARNING | validator | Null values detected | dataset=transactions | nulls={'channel': 2953}
+2026-08-30 01:48:19,436 | INFO | validator | No completely empty records: transactions
+2026-08-30 01:48:19,436 | INFO | validator | Validation PASSED: transactions
+2026-08-30 01:48:19,436 | INFO | __main__ | Validation result for transactions: {'dataset': 'transactions', 'records': 152000, 'columns': 7, 'schema_valid': True, 'null_counts': {'channel': 2953}, 'empty_records': 0, 'is_valid': True}
+2026-08-30 01:48:19,518 | INFO | __main__ | Records written for transactions: 152000
+2026-08-30 01:48:19,518 | INFO | __main__ | Ingestion metrics: IngestionMetrics(dataset='transactions', records_read=152000, records_written=152000, processing_time_seconds=0.26384735107421875, status='SUCCESS', timestamp='2026-08-30T01:48:19.518664')
+2026-08-30 01:48:19,518 | INFO | __main__ | Ingestion completed successfully: /home/puru-khedre/Desktop/Intermediate-Assessment/data/bronze/transactions/transactions.parquet
+2026-08-30 01:48:19,519 | INFO | __main__ | Starting ingestion: logs
+2026-08-30 01:48:19,519 | INFO | __main__ | Reading dataset: logs
+2026-08-30 01:48:19,519 | INFO | reader | Reading JSON file: /home/puru-khedre/Desktop/Intermediate-Assessment/data/logs/app_logs.json
+2026-08-30 01:48:45,903 | INFO | reader | JSON read successfully: 1 records
+2026-08-30 01:48:45,904 | INFO | __main__ | Records read for logs: 1
+2026-08-30 01:48:45,904 | INFO | validator | Starting dataframe validation: logs
+2026-08-30 01:48:45,912 | INFO | validator | Schema validation passed: logs
+2026-08-30 01:48:45,962 | INFO | validator | No null values found: logs
+2026-08-30 01:48:45,979 | INFO | validator | No completely empty records: logs
+2026-08-30 01:48:45,979 | INFO | validator | Validation PASSED: logs
+2026-08-30 01:48:45,981 | INFO | __main__ | Validation result for logs: {'dataset': 'logs', 'records': 1, 'columns': 100000, 'schema_valid': True, 'null_counts': {}, 'empty_records': 0, 'is_valid': True}
+2026-08-30 01:49:21,433 | INFO | __main__ | Records written for logs: 1
+2026-08-30 01:49:21,434 | INFO | __main__ | Ingestion metrics: IngestionMetrics(dataset='logs', records_read=1, records_written=1, processing_time_seconds=61.91487121582031, status='SUCCESS', timestamp='2026-08-30T01:49:21.433995')
+2026-08-30 01:49:21,434 | INFO | __main__ | Ingestion completed successfully: /home/puru-khedre/Desktop/Intermediate-Assessment/data/bronze/logs/logs.parquet
+2026-08-30 01:49:21,493 | INFO | __main__ | ========== INGESTION SUMMARY ==========
+2026-08-30 01:49:21,493 | INFO | __main__ | customers | status=SUCCESS | read=60000 | written=60000
+2026-08-30 01:49:21,493 | INFO | __main__ | products | status=SUCCESS | read=5000 | written=5000
+2026-08-30 01:49:21,493 | INFO | __main__ | transactions | status=SUCCESS | read=152000 | written=152000
+2026-08-30 01:49:21,493 | INFO | __main__ | logs | status=SUCCESS | read=1 | written=1
+2026-08-30 01:49:21,493 | INFO | __main__ | ========== INGESTION PIPELINE COMPLETED ==========
+2026-08-30 01:50:50,446 | INFO | __main__ | ========== INGESTION PIPELINE STARTED ==========
+2026-08-30 01:50:50,446 | INFO | __main__ | Starting ingestion: customers
+2026-08-30 01:50:50,446 | INFO | __main__ | Reading dataset: customers
+2026-08-30 01:50:50,446 | INFO | reader | Reading CSV file: /home/puru-khedre/Desktop/Intermediate-Assessment/data/raw/customers.csv
+2026-08-30 01:50:50,594 | INFO | reader | CSV read successfully: 60000 records
+2026-08-30 01:50:50,594 | INFO | __main__ | Records read for customers: 60000
+2026-08-30 01:50:50,595 | INFO | validator | Starting dataframe validation: customers
+2026-08-30 01:50:50,595 | INFO | validator | Schema validation passed: customers
+2026-08-30 01:50:50,597 | WARNING | validator | Null values detected | dataset=customers | nulls={'effective_to': 55000}
+2026-08-30 01:50:50,598 | INFO | validator | No completely empty records: customers
+2026-08-30 01:50:50,599 | INFO | validator | Validation PASSED: customers
+2026-08-30 01:50:50,599 | INFO | __main__ | Validation result for customers: {'dataset': 'customers', 'records': 60000, 'columns': 7, 'schema_valid': True, 'null_counts': {'effective_to': 55000}, 'empty_records': 0, 'is_valid': True}
+2026-08-30 01:50:50,665 | INFO | __main__ | Records written for customers: 60000
+2026-08-30 01:50:50,665 | INFO | __main__ | Ingestion metrics: IngestionMetrics(dataset='customers', records_read=60000, records_written=60000, processing_time_seconds=0.21938323974609375, status='SUCCESS', timestamp='2026-08-30T01:50:50.665709')
+2026-08-30 01:50:50,666 | INFO | __main__ | Ingestion completed successfully: /home/puru-khedre/Desktop/Intermediate-Assessment/data/bronze/customers/customers.parquet
+2026-08-30 01:50:50,666 | INFO | __main__ | Starting ingestion: products
+2026-08-30 01:50:50,666 | INFO | __main__ | Reading dataset: products
+2026-08-30 01:50:50,666 | INFO | reader | Reading CSV file: /home/puru-khedre/Desktop/Intermediate-Assessment/data/raw/products.csv
+2026-08-30 01:50:50,678 | INFO | reader | CSV read successfully: 5000 records
+2026-08-30 01:50:50,678 | INFO | __main__ | Records read for products: 5000
+2026-08-30 01:50:50,678 | INFO | validator | Starting dataframe validation: products
+2026-08-30 01:50:50,678 | INFO | validator | Schema validation passed: products
+2026-08-30 01:50:50,680 | INFO | validator | No null values found: products
+2026-08-30 01:50:50,680 | INFO | validator | No completely empty records: products
+2026-08-30 01:50:50,681 | INFO | validator | Validation PASSED: products
+2026-08-30 01:50:50,681 | INFO | __main__ | Validation result for products: {'dataset': 'products', 'records': 5000, 'columns': 4, 'schema_valid': True, 'null_counts': {}, 'empty_records': 0, 'is_valid': True}
+2026-08-30 01:50:50,690 | INFO | __main__ | Records written for products: 5000
+2026-08-30 01:50:50,691 | INFO | __main__ | Ingestion metrics: IngestionMetrics(dataset='products', records_read=5000, records_written=5000, processing_time_seconds=0.02491617202758789, status='SUCCESS', timestamp='2026-08-30T01:50:50.691285')
+2026-08-30 01:50:50,691 | INFO | __main__ | Ingestion completed successfully: /home/puru-khedre/Desktop/Intermediate-Assessment/data/bronze/products/products.parquet
+2026-08-30 01:50:50,691 | INFO | __main__ | Starting ingestion: transactions
+2026-08-30 01:50:50,692 | INFO | __main__ | Reading dataset: transactions
+2026-08-30 01:50:50,692 | INFO | reader | Reading CSV file: /home/puru-khedre/Desktop/Intermediate-Assessment/data/raw/transactions.csv
+2026-08-30 01:50:50,945 | INFO | reader | CSV read successfully: 152000 records
+2026-08-30 01:50:50,946 | INFO | __main__ | Records read for transactions: 152000
+2026-08-30 01:50:50,946 | INFO | validator | Starting dataframe validation: transactions
+2026-08-30 01:50:50,946 | INFO | validator | Schema validation passed: transactions
+2026-08-30 01:50:50,948 | WARNING | validator | Null values detected | dataset=transactions | nulls={'channel': 2953}
+2026-08-30 01:50:50,950 | INFO | validator | No completely empty records: transactions
+2026-08-30 01:50:50,950 | INFO | validator | Validation PASSED: transactions
+2026-08-30 01:50:50,950 | INFO | __main__ | Validation result for transactions: {'dataset': 'transactions', 'records': 152000, 'columns': 7, 'schema_valid': True, 'null_counts': {'channel': 2953}, 'empty_records': 0, 'is_valid': True}
+2026-08-30 01:50:51,085 | INFO | __main__ | Records written for transactions: 152000
+2026-08-30 01:50:51,085 | INFO | __main__ | Ingestion metrics: IngestionMetrics(dataset='transactions', records_read=152000, records_written=152000, processing_time_seconds=0.3934187889099121, status='SUCCESS', timestamp='2026-08-30T01:50:51.085282')
+2026-08-30 01:50:51,085 | INFO | __main__ | Ingestion completed successfully: /home/puru-khedre/Desktop/Intermediate-Assessment/data/bronze/transactions/transactions.parquet
+2026-08-30 01:50:51,086 | INFO | __main__ | Starting ingestion: logs
+2026-08-30 01:50:51,086 | INFO | __main__ | Reading dataset: logs
+2026-08-30 01:50:51,086 | INFO | reader | Reading JSON file: /home/puru-khedre/Desktop/Intermediate-Assessment/data/logs/app_logs.json
+2026-08-30 01:51:14,603 | INFO | reader | JSON read successfully: 1 records
+2026-08-30 01:51:14,604 | INFO | __main__ | Records read for logs: 1
+2026-08-30 01:51:14,604 | INFO | validator | Starting dataframe validation: logs
+2026-08-30 01:51:14,608 | INFO | validator | Schema validation passed: logs
+2026-08-30 01:51:14,646 | INFO | validator | No null values found: logs
+2026-08-30 01:51:14,658 | INFO | validator | No completely empty records: logs
+2026-08-30 01:51:14,659 | INFO | validator | Validation PASSED: logs
+2026-08-30 01:51:14,660 | INFO | __main__ | Validation result for logs: {'dataset': 'logs', 'records': 1, 'columns': 100000, 'schema_valid': True, 'null_counts': {}, 'empty_records': 0, 'is_valid': True}
+2026-08-30 01:51:47,155 | INFO | __main__ | Records written for logs: 1
+2026-08-30 01:51:47,156 | INFO | __main__ | Ingestion metrics: IngestionMetrics(dataset='logs', records_read=1, records_written=1, processing_time_seconds=56.0698447227478, status='SUCCESS', timestamp='2026-08-30T01:51:47.156101')
+2026-08-30 01:51:47,156 | INFO | __main__ | Ingestion completed successfully: /home/puru-khedre/Desktop/Intermediate-Assessment/data/bronze/logs/logs.parquet
+2026-08-30 01:51:47,193 | INFO | __main__ | ========== INGESTION SUMMARY ==========
+2026-08-30 01:51:47,193 | INFO | __main__ | customers | status=SUCCESS | read=60000 | written=60000
+2026-08-30 01:51:47,193 | INFO | __main__ | products | status=SUCCESS | read=5000 | written=5000
+2026-08-30 01:51:47,193 | INFO | __main__ | transactions | status=SUCCESS | read=152000 | written=152000
+2026-08-30 01:51:47,193 | INFO | __main__ | logs | status=SUCCESS | read=1 | written=1
+2026-08-30 01:51:47,193 | INFO | __main__ | ========== INGESTION PIPELINE COMPLETED ==========
+2026-08-30 01:52:45,889 | INFO | __main__ | ========== INGESTION PIPELINE STARTED ==========
+2026-08-30 01:52:45,889 | INFO | __main__ | Starting ingestion: customers
+2026-08-30 01:52:45,889 | INFO | __main__ | Reading dataset: customers
+2026-08-30 01:52:45,889 | INFO | reader | Reading CSV file: /home/puru-khedre/Desktop/Intermediate-Assessment/data/raw/customers.csv
+2026-08-30 01:52:46,008 | INFO | reader | CSV read successfully: 60000 records
+2026-08-30 01:52:46,008 | INFO | __main__ | Records read for customers: 60000
+2026-08-30 01:52:46,008 | INFO | validator | Starting dataframe validation: customers
+2026-08-30 01:52:46,008 | INFO | validator | Schema validation passed: customers
+2026-08-30 01:52:46,010 | WARNING | validator | Null values detected | dataset=customers | nulls={'effective_to': 55000}
+2026-08-30 01:52:46,011 | INFO | validator | No completely empty records: customers
+2026-08-30 01:52:46,011 | INFO | validator | Validation PASSED: customers
+2026-08-30 01:52:46,011 | INFO | __main__ | Validation result for customers: {'dataset': 'customers', 'records': 60000, 'columns': 7, 'schema_valid': True, 'null_counts': {'effective_to': 55000}, 'empty_records': 0, 'is_valid': True}
+2026-08-30 01:52:46,065 | INFO | __main__ | Records written for customers: 60000
+2026-08-30 01:52:46,065 | INFO | __main__ | Ingestion metrics: IngestionMetrics(dataset='customers', records_read=60000, records_written=60000, processing_time_seconds=0.17596054077148438, status='SUCCESS', timestamp='2026-08-30T01:52:46.065338')
+2026-08-30 01:52:46,065 | INFO | __main__ | Ingestion completed successfully: /home/puru-khedre/Desktop/Intermediate-Assessment/data/bronze/customers/customers.parquet
+2026-08-30 01:52:46,065 | INFO | __main__ | Starting ingestion: products
+2026-08-30 01:52:46,065 | INFO | __main__ | Reading dataset: products
+2026-08-30 01:52:46,065 | INFO | reader | Reading CSV file: /home/puru-khedre/Desktop/Intermediate-Assessment/data/raw/products.csv
+2026-08-30 01:52:46,073 | INFO | reader | CSV read successfully: 5000 records
+2026-08-30 01:52:46,073 | INFO | __main__ | Records read for products: 5000
+2026-08-30 01:52:46,073 | INFO | validator | Starting dataframe validation: products
+2026-08-30 01:52:46,073 | INFO | validator | Schema validation passed: products
+2026-08-30 01:52:46,074 | INFO | validator | No null values found: products
+2026-08-30 01:52:46,074 | INFO | validator | No completely empty records: products
+2026-08-30 01:52:46,074 | INFO | validator | Validation PASSED: products
+2026-08-30 01:52:46,074 | INFO | __main__ | Validation result for products: {'dataset': 'products', 'records': 5000, 'columns': 4, 'schema_valid': True, 'null_counts': {}, 'empty_records': 0, 'is_valid': True}
+2026-08-30 01:52:46,080 | INFO | __main__ | Records written for products: 5000
+2026-08-30 01:52:46,081 | INFO | __main__ | Ingestion metrics: IngestionMetrics(dataset='products', records_read=5000, records_written=5000, processing_time_seconds=0.015429019927978516, status='SUCCESS', timestamp='2026-08-30T01:52:46.081107')
+2026-08-30 01:52:46,081 | INFO | __main__ | Ingestion completed successfully: /home/puru-khedre/Desktop/Intermediate-Assessment/data/bronze/products/products.parquet
+2026-08-30 01:52:46,081 | INFO | __main__ | Starting ingestion: transactions
+2026-08-30 01:52:46,081 | INFO | __main__ | Reading dataset: transactions
+2026-08-30 01:52:46,081 | INFO | reader | Reading CSV file: /home/puru-khedre/Desktop/Intermediate-Assessment/data/raw/transactions.csv
+2026-08-30 01:52:46,278 | INFO | reader | CSV read successfully: 152000 records
+2026-08-30 01:52:46,278 | INFO | __main__ | Records read for transactions: 152000
+2026-08-30 01:52:46,279 | INFO | validator | Starting dataframe validation: transactions
+2026-08-30 01:52:46,279 | INFO | validator | Schema validation passed: transactions
+2026-08-30 01:52:46,281 | WARNING | validator | Null values detected | dataset=transactions | nulls={'channel': 2953}
+2026-08-30 01:52:46,283 | INFO | validator | No completely empty records: transactions
+2026-08-30 01:52:46,283 | INFO | validator | Validation PASSED: transactions
+2026-08-30 01:52:46,283 | INFO | __main__ | Validation result for transactions: {'dataset': 'transactions', 'records': 152000, 'columns': 7, 'schema_valid': True, 'null_counts': {'channel': 2953}, 'empty_records': 0, 'is_valid': True}
+2026-08-30 01:52:46,381 | INFO | __main__ | Records written for transactions: 152000
+2026-08-30 01:52:46,382 | INFO | __main__ | Ingestion metrics: IngestionMetrics(dataset='transactions', records_read=152000, records_written=152000, processing_time_seconds=0.3006112575531006, status='SUCCESS', timestamp='2026-08-30T01:52:46.381968')
+2026-08-30 01:52:46,382 | INFO | __main__ | Ingestion completed successfully: /home/puru-khedre/Desktop/Intermediate-Assessment/data/bronze/transactions/transactions.parquet
+2026-08-30 01:52:46,382 | INFO | __main__ | Starting ingestion: logs
+2026-08-30 01:52:46,382 | INFO | __main__ | Reading dataset: logs
+2026-08-30 01:52:46,382 | INFO | reader | Reading JSON file: /home/puru-khedre/Desktop/Intermediate-Assessment/data/logs/app_logs.json
+2026-08-30 01:53:11,684 | INFO | reader | JSON read successfully: 1 records
+2026-08-30 01:53:11,684 | INFO | __main__ | Records read for logs: 1
+2026-08-30 01:53:11,684 | INFO | validator | Starting dataframe validation: logs
+2026-08-30 01:53:11,689 | INFO | validator | Schema validation passed: logs
+2026-08-30 01:53:11,723 | INFO | validator | No null values found: logs
+2026-08-30 01:53:11,734 | INFO | validator | No completely empty records: logs
+2026-08-30 01:53:11,734 | INFO | validator | Validation PASSED: logs
+2026-08-30 01:53:11,735 | INFO | __main__ | Validation result for logs: {'dataset': 'logs', 'records': 1, 'columns': 100000, 'schema_valid': True, 'null_counts': {}, 'empty_records': 0, 'is_valid': True}
+2026-08-30 01:53:49,290 | INFO | __main__ | Records written for logs: 1
+2026-08-30 01:53:49,290 | INFO | __main__ | Ingestion metrics: IngestionMetrics(dataset='logs', records_read=1, records_written=1, processing_time_seconds=62.908453941345215, status='SUCCESS', timestamp='2026-08-30T01:53:49.290950')
+2026-08-30 01:53:49,291 | INFO | __main__ | Ingestion completed successfully: /home/puru-khedre/Desktop/Intermediate-Assessment/data/bronze/logs/logs.parquet
+2026-08-30 01:53:49,338 | INFO | __main__ | ========== INGESTION SUMMARY ==========
+2026-08-30 01:53:49,338 | INFO | __main__ | customers | status=SUCCESS | read=60000 | written=60000
+2026-08-30 01:53:49,338 | INFO | __main__ | products | status=SUCCESS | read=5000 | written=5000
+2026-08-30 01:53:49,338 | INFO | __main__ | transactions | status=SUCCESS | read=152000 | written=152000
+2026-08-30 01:53:49,338 | INFO | __main__ | logs | status=SUCCESS | read=1 | written=1
+2026-08-30 01:53:49,338 | INFO | __main__ | ========== INGESTION PIPELINE COMPLETED ==========
+2026-08-30 01:58:02,619 | INFO | __main__ | ========== INGESTION PIPELINE STARTED ==========
+2026-08-30 01:58:02,620 | INFO | __main__ | Starting ingestion: customers
+2026-08-30 01:58:02,620 | INFO | __main__ | Reading dataset: customers
+2026-08-30 01:58:02,620 | INFO | reader | Reading CSV file: /home/puru-khedre/Desktop/Intermediate-Assessment/data/raw/customers.csv
+2026-08-30 01:58:02,783 | INFO | reader | CSV read successfully: 60000 records
+2026-08-30 01:58:02,783 | INFO | __main__ | Records read for customers: 60000
+2026-08-30 01:58:02,784 | INFO | validator | Starting dataframe validation: customers
+2026-08-30 01:58:02,784 | INFO | validator | Schema validation passed: customers
+2026-08-30 01:58:02,787 | WARNING | validator | Null values detected | dataset=customers | nulls={'effective_to': 55000}
+2026-08-30 01:58:02,789 | INFO | validator | No completely empty records: customers
+2026-08-30 01:58:02,789 | INFO | validator | Validation PASSED: customers
+2026-08-30 01:58:02,789 | INFO | __main__ | Validation result for customers: {'dataset': 'customers', 'records': 60000, 'columns': 7, 'schema_valid': True, 'null_counts': {'effective_to': 55000}, 'empty_records': 0, 'is_valid': True}
+2026-08-30 01:58:02,866 | INFO | __main__ | Records written for customers: 60000
+2026-08-30 01:58:02,867 | INFO | __main__ | Ingestion metrics: IngestionMetrics(dataset='customers', records_read=60000, records_written=60000, processing_time_seconds=0.24677252769470215, status='SUCCESS', timestamp='2026-08-30T01:58:02.866993')
+2026-08-30 01:58:02,867 | INFO | __main__ | Ingestion completed successfully: /home/puru-khedre/Desktop/Intermediate-Assessment/data/bronze/customers/customers.parquet
+2026-08-30 01:58:02,867 | INFO | __main__ | Starting ingestion: products
+2026-08-30 01:58:02,867 | INFO | __main__ | Reading dataset: products
+2026-08-30 01:58:02,867 | INFO | reader | Reading CSV file: /home/puru-khedre/Desktop/Intermediate-Assessment/data/raw/products.csv
+2026-08-30 01:58:02,877 | INFO | reader | CSV read successfully: 5000 records
+2026-08-30 01:58:02,877 | INFO | __main__ | Records read for products: 5000
+2026-08-30 01:58:02,877 | INFO | validator | Starting dataframe validation: products
+2026-08-30 01:58:02,878 | INFO | validator | Schema validation passed: products
+2026-08-30 01:58:02,878 | INFO | validator | No null values found: products
+2026-08-30 01:58:02,879 | INFO | validator | No completely empty records: products
+2026-08-30 01:58:02,879 | INFO | validator | Validation PASSED: products
+2026-08-30 01:58:02,879 | INFO | __main__ | Validation result for products: {'dataset': 'products', 'records': 5000, 'columns': 4, 'schema_valid': True, 'null_counts': {}, 'empty_records': 0, 'is_valid': True}
+2026-08-30 01:58:02,886 | INFO | __main__ | Records written for products: 5000
+2026-08-30 01:58:02,886 | INFO | __main__ | Ingestion metrics: IngestionMetrics(dataset='products', records_read=5000, records_written=5000, processing_time_seconds=0.019281387329101562, status='SUCCESS', timestamp='2026-08-30T01:58:02.886714')
+2026-08-30 01:58:02,886 | INFO | __main__ | Ingestion completed successfully: /home/puru-khedre/Desktop/Intermediate-Assessment/data/bronze/products/products.parquet
+2026-08-30 01:58:02,886 | INFO | __main__ | Starting ingestion: transactions
+2026-08-30 01:58:02,887 | INFO | __main__ | Reading dataset: transactions
+2026-08-30 01:58:02,887 | INFO | reader | Reading CSV file: /home/puru-khedre/Desktop/Intermediate-Assessment/data/raw/transactions.csv
+2026-08-30 01:58:03,123 | INFO | reader | CSV read successfully: 152000 records
+2026-08-30 01:58:03,123 | INFO | __main__ | Records read for transactions: 152000
+2026-08-30 01:58:03,123 | INFO | validator | Starting dataframe validation: transactions
+2026-08-30 01:58:03,123 | INFO | validator | Schema validation passed: transactions
+2026-08-30 01:58:03,126 | WARNING | validator | Null values detected | dataset=transactions | nulls={'channel': 2953}
+2026-08-30 01:58:03,128 | INFO | validator | No completely empty records: transactions
+2026-08-30 01:58:03,128 | INFO | validator | Validation PASSED: transactions
+2026-08-30 01:58:03,128 | INFO | __main__ | Validation result for transactions: {'dataset': 'transactions', 'records': 152000, 'columns': 7, 'schema_valid': True, 'null_counts': {'channel': 2953}, 'empty_records': 0, 'is_valid': True}
+2026-08-30 01:58:03,236 | INFO | __main__ | Records written for transactions: 152000
+2026-08-30 01:58:03,236 | INFO | __main__ | Ingestion metrics: IngestionMetrics(dataset='transactions', records_read=152000, records_written=152000, processing_time_seconds=0.3498258590698242, status='SUCCESS', timestamp='2026-08-30T01:58:03.236812')
+2026-08-30 01:58:03,236 | INFO | __main__ | Ingestion completed successfully: /home/puru-khedre/Desktop/Intermediate-Assessment/data/bronze/transactions/transactions.parquet
+2026-08-30 01:58:03,237 | INFO | __main__ | Starting ingestion: logs
+2026-08-30 01:58:03,237 | INFO | __main__ | Reading dataset: logs
+2026-08-30 01:58:03,237 | INFO | reader | Reading JSON file: /home/puru-khedre/Desktop/Intermediate-Assessment/data/logs/app_logs.json
+2026-08-30 01:58:27,854 | INFO | reader | JSON read successfully: 1 records
+2026-08-30 01:58:27,855 | INFO | __main__ | Records read for logs: 1
+2026-08-30 01:58:27,855 | INFO | validator | Starting dataframe validation: logs
+2026-08-30 01:58:27,861 | INFO | validator | Schema validation passed: logs
+2026-08-30 01:58:27,905 | INFO | validator | No null values found: logs
+2026-08-30 01:58:27,920 | INFO | validator | No completely empty records: logs
+2026-08-30 01:58:27,920 | INFO | validator | Validation PASSED: logs
+2026-08-30 01:58:27,921 | INFO | __main__ | Validation result for logs: {'dataset': 'logs', 'records': 1, 'columns': 100000, 'schema_valid': True, 'null_counts': {}, 'empty_records': 0, 'is_valid': True}
+2026-08-30 01:59:01,990 | INFO | __main__ | Records written for logs: 1
+2026-08-30 01:59:01,990 | INFO | __main__ | Ingestion metrics: IngestionMetrics(dataset='logs', records_read=1, records_written=1, processing_time_seconds=58.753002882003784, status='SUCCESS', timestamp='2026-08-30T01:59:01.990671')
+2026-08-30 01:59:01,990 | INFO | __main__ | Ingestion completed successfully: /home/puru-khedre/Desktop/Intermediate-Assessment/data/bronze/logs/logs.parquet
+2026-08-30 01:59:02,036 | INFO | __main__ | ========== INGESTION SUMMARY ==========
+2026-08-30 01:59:02,036 | INFO | __main__ | customers | status=SUCCESS | read=60000 | written=60000
+2026-08-30 01:59:02,036 | INFO | __main__ | products | status=SUCCESS | read=5000 | written=5000
+2026-08-30 01:59:02,036 | INFO | __main__ | transactions | status=SUCCESS | read=152000 | written=152000
+2026-08-30 01:59:02,036 | INFO | __main__ | logs | status=SUCCESS | read=1 | written=1
+2026-08-30 01:59:02,036 | INFO | __main__ | ========== INGESTION PIPELINE COMPLETED ==========
+2026-08-30 02:09:23,770 | INFO | __main__ | ========== INGESTION PIPELINE STARTED ==========
+2026-08-30 02:09:23,771 | INFO | __main__ | Starting ingestion: customers
+2026-08-30 02:09:23,771 | INFO | __main__ | Reading dataset: customers
+2026-08-30 02:09:23,771 | INFO | reader | Reading CSV file: /home/puru-khedre/Desktop/Intermediate-Assessment/data/raw/customers.csv
+2026-08-30 02:09:23,906 | INFO | reader | CSV read successfully: 60000 records
+2026-08-30 02:09:23,906 | INFO | __main__ | Records read for customers: 60000
+2026-08-30 02:09:23,906 | INFO | validator | Starting dataframe validation: customers
+2026-08-30 02:09:23,906 | INFO | validator | Schema validation passed: customers
+2026-08-30 02:09:23,908 | WARNING | validator | Null values detected | dataset=customers | nulls={'effective_to': 55000}
+2026-08-30 02:09:23,909 | INFO | validator | No completely empty records: customers
+2026-08-30 02:09:23,909 | INFO | validator | Validation PASSED: customers
+2026-08-30 02:09:23,910 | INFO | __main__ | Validation result for customers: {'dataset': 'customers', 'records': 60000, 'columns': 7, 'schema_valid': True, 'null_counts': {'effective_to': 55000}, 'empty_records': 0, 'is_valid': True}
+2026-08-30 02:09:23,971 | INFO | __main__ | Records written for customers: 60000
+2026-08-30 02:09:23,971 | INFO | __main__ | Ingestion metrics: IngestionMetrics(dataset='customers', records_read=60000, records_written=60000, processing_time_seconds=0.20072031021118164, status='SUCCESS', timestamp='2026-08-30T02:09:23.971800')
+2026-08-30 02:09:23,972 | INFO | __main__ | Ingestion completed successfully: /home/puru-khedre/Desktop/Intermediate-Assessment/data/bronze/customers/customers.parquet
+2026-08-30 02:09:23,972 | INFO | __main__ | Starting ingestion: products
+2026-08-30 02:09:23,972 | INFO | __main__ | Reading dataset: products
+2026-08-30 02:09:23,972 | INFO | reader | Reading CSV file: /home/puru-khedre/Desktop/Intermediate-Assessment/data/raw/products.csv
+2026-08-30 02:09:23,982 | INFO | reader | CSV read successfully: 5000 records
+2026-08-30 02:09:23,982 | INFO | __main__ | Records read for products: 5000
+2026-08-30 02:09:23,982 | INFO | validator | Starting dataframe validation: products
+2026-08-30 02:09:23,982 | INFO | validator | Schema validation passed: products
+2026-08-30 02:09:23,983 | INFO | validator | No null values found: products
+2026-08-30 02:09:23,983 | INFO | validator | No completely empty records: products
+2026-08-30 02:09:23,984 | INFO | validator | Validation PASSED: products
+2026-08-30 02:09:23,984 | INFO | __main__ | Validation result for products: {'dataset': 'products', 'records': 5000, 'columns': 4, 'schema_valid': True, 'null_counts': {}, 'empty_records': 0, 'is_valid': True}
+2026-08-30 02:09:23,991 | INFO | __main__ | Records written for products: 5000
+2026-08-30 02:09:23,991 | INFO | __main__ | Ingestion metrics: IngestionMetrics(dataset='products', records_read=5000, records_written=5000, processing_time_seconds=0.019416332244873047, status='SUCCESS', timestamp='2026-08-30T02:09:23.991725')
+2026-08-30 02:09:23,991 | INFO | __main__ | Ingestion completed successfully: /home/puru-khedre/Desktop/Intermediate-Assessment/data/bronze/products/products.parquet
+2026-08-30 02:09:23,992 | INFO | __main__ | Starting ingestion: transactions
+2026-08-30 02:09:23,992 | INFO | __main__ | Reading dataset: transactions
+2026-08-30 02:09:23,992 | INFO | reader | Reading CSV file: /home/puru-khedre/Desktop/Intermediate-Assessment/data/raw/transactions.csv
+2026-08-30 02:09:24,190 | INFO | reader | CSV read successfully: 152000 records
+2026-08-30 02:09:24,190 | INFO | __main__ | Records read for transactions: 152000
+2026-08-30 02:09:24,190 | INFO | validator | Starting dataframe validation: transactions
+2026-08-30 02:09:24,190 | INFO | validator | Schema validation passed: transactions
+2026-08-30 02:09:24,193 | WARNING | validator | Null values detected | dataset=transactions | nulls={'channel': 2953}
+2026-08-30 02:09:24,195 | INFO | validator | No completely empty records: transactions
+2026-08-30 02:09:24,195 | INFO | validator | Validation PASSED: transactions
+2026-08-30 02:09:24,195 | INFO | __main__ | Validation result for transactions: {'dataset': 'transactions', 'records': 152000, 'columns': 7, 'schema_valid': True, 'null_counts': {'channel': 2953}, 'empty_records': 0, 'is_valid': True}
+2026-08-30 02:09:24,294 | INFO | __main__ | Records written for transactions: 152000
+2026-08-30 02:09:24,294 | INFO | __main__ | Ingestion metrics: IngestionMetrics(dataset='transactions', records_read=152000, records_written=152000, processing_time_seconds=0.30222415924072266, status='SUCCESS', timestamp='2026-08-30T02:09:24.294220')
+2026-08-30 02:09:24,294 | INFO | __main__ | Ingestion completed successfully: /home/puru-khedre/Desktop/Intermediate-Assessment/data/bronze/transactions/transactions.parquet
+2026-08-30 02:09:24,294 | INFO | __main__ | Starting ingestion: logs
+2026-08-30 02:09:24,294 | INFO | __main__ | Reading dataset: logs
+2026-08-30 02:09:24,294 | INFO | reader | Reading JSON file: /home/puru-khedre/Desktop/Intermediate-Assessment/data/logs/app_logs.json
+2026-08-30 02:09:51,882 | INFO | reader | JSON read successfully: 1 records
+2026-08-30 02:09:51,882 | INFO | __main__ | Records read for logs: 1
+2026-08-30 02:09:51,882 | INFO | validator | Starting dataframe validation: logs
+2026-08-30 02:09:51,888 | INFO | validator | Schema validation passed: logs
+2026-08-30 02:09:51,927 | INFO | validator | No null values found: logs
+2026-08-30 02:09:51,941 | INFO | validator | No completely empty records: logs
+2026-08-30 02:09:51,941 | INFO | validator | Validation PASSED: logs
+2026-08-30 02:09:51,943 | INFO | __main__ | Validation result for logs: {'dataset': 'logs', 'records': 1, 'columns': 100000, 'schema_valid': True, 'null_counts': {}, 'empty_records': 0, 'is_valid': True}
+2026-08-30 02:10:29,055 | INFO | __main__ | Records written for logs: 1
+2026-08-30 02:10:29,055 | INFO | __main__ | Ingestion metrics: IngestionMetrics(dataset='logs', records_read=1, records_written=1, processing_time_seconds=64.76066541671753, status='SUCCESS', timestamp='2026-08-30T02:10:29.055455')
+2026-08-30 02:10:29,055 | INFO | __main__ | Ingestion completed successfully: /home/puru-khedre/Desktop/Intermediate-Assessment/data/bronze/logs/logs.parquet
+2026-08-30 02:10:29,114 | INFO | __main__ | ========== INGESTION SUMMARY ==========
+2026-08-30 02:10:29,114 | INFO | __main__ | customers | status=SUCCESS | read=60000 | written=60000
+2026-08-30 02:10:29,115 | INFO | __main__ | products | status=SUCCESS | read=5000 | written=5000
+2026-08-30 02:10:29,115 | INFO | __main__ | transactions | status=SUCCESS | read=152000 | written=152000
+2026-08-30 02:10:29,115 | INFO | __main__ | logs | status=SUCCESS | read=1 | written=1
+2026-08-30 02:10:29,115 | INFO | __main__ | ========== INGESTION PIPELINE COMPLETED ==========
+2026-08-30 02:37:58,582 | INFO | __main__ | ========== INGESTION PIPELINE STARTED ==========
+2026-08-30 02:37:58,582 | INFO | __main__ | Starting ingestion: customers
+2026-08-30 02:37:58,582 | INFO | __main__ | Reading dataset: customers
+2026-08-30 02:37:58,582 | INFO | reader | Reading CSV file: /home/puru-khedre/Desktop/Intermediate-Assessment/data/raw/customers.csv
+2026-08-30 02:37:58,700 | INFO | reader | CSV read successfully: 60000 records
+2026-08-30 02:37:58,700 | INFO | __main__ | Records read for customers: 60000
+2026-08-30 02:37:58,701 | INFO | validator | Starting dataframe validation: customers
+2026-08-30 02:37:58,701 | INFO | validator | Schema validation passed: customers
+2026-08-30 02:37:58,703 | WARNING | validator | Null values detected | dataset=customers | nulls={'effective_to': 55000}
+2026-08-30 02:37:58,704 | INFO | validator | No completely empty records: customers
+2026-08-30 02:37:58,704 | INFO | validator | Validation PASSED: customers
+2026-08-30 02:37:58,704 | INFO | __main__ | Validation result for customers: {'dataset': 'customers', 'records': 60000, 'columns': 7, 'schema_valid': True, 'null_counts': {'effective_to': 55000}, 'empty_records': 0, 'is_valid': True}
+2026-08-30 02:37:58,764 | INFO | __main__ | Records written for customers: 60000
+2026-08-30 02:37:58,764 | INFO | __main__ | Ingestion metrics: IngestionMetrics(dataset='customers', records_read=60000, records_written=60000, processing_time_seconds=0.18178653717041016, status='SUCCESS', timestamp='2026-08-30T02:37:58.764407')
+2026-08-30 02:37:58,764 | INFO | __main__ | Ingestion completed successfully: /home/puru-khedre/Desktop/Intermediate-Assessment/data/bronze/customers/customers.parquet
+2026-08-30 02:37:58,764 | INFO | __main__ | Starting ingestion: products
+2026-08-30 02:37:58,764 | INFO | __main__ | Reading dataset: products
+2026-08-30 02:37:58,764 | INFO | reader | Reading CSV file: /home/puru-khedre/Desktop/Intermediate-Assessment/data/raw/products.csv
+2026-08-30 02:37:58,773 | INFO | reader | CSV read successfully: 5000 records
+2026-08-30 02:37:58,774 | INFO | __main__ | Records read for products: 5000
+2026-08-30 02:37:58,774 | INFO | validator | Starting dataframe validation: products
+2026-08-30 02:37:58,774 | INFO | validator | Schema validation passed: products
+2026-08-30 02:37:58,775 | INFO | validator | No null values found: products
+2026-08-30 02:37:58,775 | INFO | validator | No completely empty records: products
+2026-08-30 02:37:58,775 | INFO | validator | Validation PASSED: products
+2026-08-30 02:37:58,775 | INFO | __main__ | Validation result for products: {'dataset': 'products', 'records': 5000, 'columns': 4, 'schema_valid': True, 'null_counts': {}, 'empty_records': 0, 'is_valid': True}
+2026-08-30 02:37:58,782 | INFO | __main__ | Records written for products: 5000
+2026-08-30 02:37:58,783 | INFO | __main__ | Ingestion metrics: IngestionMetrics(dataset='products', records_read=5000, records_written=5000, processing_time_seconds=0.018263578414916992, status='SUCCESS', timestamp='2026-08-30T02:37:58.783085')
+2026-08-30 02:37:58,783 | INFO | __main__ | Ingestion completed successfully: /home/puru-khedre/Desktop/Intermediate-Assessment/data/bronze/products/products.parquet
+2026-08-30 02:37:58,783 | INFO | __main__ | Starting ingestion: transactions
+2026-08-30 02:37:58,783 | INFO | __main__ | Reading dataset: transactions
+2026-08-30 02:37:58,783 | INFO | reader | Reading CSV file: /home/puru-khedre/Desktop/Intermediate-Assessment/data/raw/transactions.csv
+2026-08-30 02:37:58,967 | INFO | reader | CSV read successfully: 152000 records
+2026-08-30 02:37:58,967 | INFO | __main__ | Records read for transactions: 152000
+2026-08-30 02:37:58,967 | INFO | validator | Starting dataframe validation: transactions
+2026-08-30 02:37:58,967 | INFO | validator | Schema validation passed: transactions
+2026-08-30 02:37:58,970 | WARNING | validator | Null values detected | dataset=transactions | nulls={'channel': 2953}
+2026-08-30 02:37:58,971 | INFO | validator | No completely empty records: transactions
+2026-08-30 02:37:58,971 | INFO | validator | Validation PASSED: transactions
+2026-08-30 02:37:58,971 | INFO | __main__ | Validation result for transactions: {'dataset': 'transactions', 'records': 152000, 'columns': 7, 'schema_valid': True, 'null_counts': {'channel': 2953}, 'empty_records': 0, 'is_valid': True}
+2026-08-30 02:37:59,059 | INFO | __main__ | Records written for transactions: 152000
+2026-08-30 02:37:59,060 | INFO | __main__ | Ingestion metrics: IngestionMetrics(dataset='transactions', records_read=152000, records_written=152000, processing_time_seconds=0.276686429977417, status='SUCCESS', timestamp='2026-08-30T02:37:59.060031')
+2026-08-30 02:37:59,060 | INFO | __main__ | Ingestion completed successfully: /home/puru-khedre/Desktop/Intermediate-Assessment/data/bronze/transactions/transactions.parquet
+2026-08-30 02:37:59,060 | INFO | __main__ | Starting ingestion: logs
+2026-08-30 02:37:59,060 | INFO | __main__ | Reading dataset: logs
+2026-08-30 02:37:59,060 | INFO | reader | Reading JSON file: /home/puru-khedre/Desktop/Intermediate-Assessment/data/logs/app_logs.json
+2026-08-30 02:38:27,170 | INFO | reader | JSON read successfully: 1 records
+2026-08-30 02:38:27,170 | INFO | __main__ | Records read for logs: 1
+2026-08-30 02:38:27,170 | INFO | validator | Starting dataframe validation: logs
+2026-08-30 02:38:27,176 | INFO | validator | Schema validation passed: logs
+2026-08-30 02:38:27,219 | INFO | validator | No null values found: logs
+2026-08-30 02:38:27,234 | INFO | validator | No completely empty records: logs
+2026-08-30 02:38:27,234 | INFO | validator | Validation PASSED: logs
+2026-08-30 02:38:27,235 | INFO | __main__ | Validation result for logs: {'dataset': 'logs', 'records': 1, 'columns': 100000, 'schema_valid': True, 'null_counts': {}, 'empty_records': 0, 'is_valid': True}
+2026-08-30 02:39:13,578 | INFO | __main__ | Records written for logs: 1
+2026-08-30 02:39:13,578 | INFO | __main__ | Ingestion metrics: IngestionMetrics(dataset='logs', records_read=1, records_written=1, processing_time_seconds=74.5179660320282, status='SUCCESS', timestamp='2026-08-30T02:39:13.578568')
+2026-08-30 02:39:13,578 | INFO | __main__ | Ingestion completed successfully: /home/puru-khedre/Desktop/Intermediate-Assessment/data/bronze/logs/logs.parquet
+2026-08-30 02:39:13,653 | INFO | __main__ | ========== INGESTION SUMMARY ==========
+2026-08-30 02:39:13,653 | INFO | __main__ | customers | status=SUCCESS | read=60000 | written=60000
+2026-08-30 02:39:13,653 | INFO | __main__ | products | status=SUCCESS | read=5000 | written=5000
+2026-08-30 02:39:13,654 | INFO | __main__ | transactions | status=SUCCESS | read=152000 | written=152000
+2026-08-30 02:39:13,654 | INFO | __main__ | logs | status=SUCCESS | read=1 | written=1
+2026-08-30 02:39:13,654 | INFO | __main__ | ========== INGESTION PIPELINE COMPLETED ==========
+2026-08-30 02:48:16,760 | INFO | __main__ | ========== INGESTION PIPELINE STARTED ==========
+2026-08-30 02:48:16,761 | INFO | __main__ | Starting ingestion: customers
+2026-08-30 02:48:16,761 | INFO | __main__ | Reading dataset: customers
+2026-08-30 02:48:16,761 | INFO | reader | Reading CSV file: /home/puru-khedre/Desktop/Intermediate-Assessment/data/raw/customers.csv
+2026-08-30 02:48:16,937 | INFO | reader | CSV read successfully: 60000 records
+2026-08-30 02:48:16,938 | INFO | __main__ | Records read for customers: 60000
+2026-08-30 02:48:16,938 | INFO | validator | Starting dataframe validation: customers
+2026-08-30 02:48:16,938 | INFO | validator | Schema validation passed: customers
+2026-08-30 02:48:16,941 | WARNING | validator | Null values detected | dataset=customers | nulls={'effective_to': 55000}
+2026-08-30 02:48:16,943 | INFO | validator | No completely empty records: customers
+2026-08-30 02:48:16,943 | INFO | validator | Validation PASSED: customers
+2026-08-30 02:48:16,943 | INFO | __main__ | Validation result for customers: {'dataset': 'customers', 'records': 60000, 'columns': 7, 'schema_valid': True, 'null_counts': {'effective_to': 55000}, 'empty_records': 0, 'is_valid': True}
+2026-08-30 02:48:17,016 | INFO | __main__ | Records written for customers: 60000
+2026-08-30 02:48:17,016 | INFO | __main__ | Ingestion metrics: IngestionMetrics(dataset='customers', records_read=60000, records_written=60000, processing_time_seconds=0.25563597679138184, status='SUCCESS', timestamp='2026-08-30T02:48:17.016654')
+2026-08-30 02:48:17,016 | INFO | __main__ | Ingestion completed successfully: /home/puru-khedre/Desktop/Intermediate-Assessment/data/bronze/customers/customers.parquet
+2026-08-30 02:48:17,017 | INFO | __main__ | Starting ingestion: products
+2026-08-30 02:48:17,017 | INFO | __main__ | Reading dataset: products
+2026-08-30 02:48:17,017 | INFO | reader | Reading CSV file: /home/puru-khedre/Desktop/Intermediate-Assessment/data/raw/products.csv
+2026-08-30 02:48:17,029 | INFO | reader | CSV read successfully: 5000 records
+2026-08-30 02:48:17,029 | INFO | __main__ | Records read for products: 5000
+2026-08-30 02:48:17,029 | INFO | validator | Starting dataframe validation: products
+2026-08-30 02:48:17,029 | INFO | validator | Schema validation passed: products
+2026-08-30 02:48:17,031 | INFO | validator | No null values found: products
+2026-08-30 02:48:17,031 | INFO | validator | No completely empty records: products
+2026-08-30 02:48:17,031 | INFO | validator | Validation PASSED: products
+2026-08-30 02:48:17,031 | INFO | __main__ | Validation result for products: {'dataset': 'products', 'records': 5000, 'columns': 4, 'schema_valid': True, 'null_counts': {}, 'empty_records': 0, 'is_valid': True}
+2026-08-30 02:48:17,041 | INFO | __main__ | Records written for products: 5000
+2026-08-30 02:48:17,041 | INFO | __main__ | Ingestion metrics: IngestionMetrics(dataset='products', records_read=5000, records_written=5000, processing_time_seconds=0.02409815788269043, status='SUCCESS', timestamp='2026-08-30T02:48:17.041282')
+2026-08-30 02:48:17,041 | INFO | __main__ | Ingestion completed successfully: /home/puru-khedre/Desktop/Intermediate-Assessment/data/bronze/products/products.parquet
+2026-08-30 02:48:17,041 | INFO | __main__ | Starting ingestion: transactions
+2026-08-30 02:48:17,041 | INFO | __main__ | Reading dataset: transactions
+2026-08-30 02:48:17,041 | INFO | reader | Reading CSV file: /home/puru-khedre/Desktop/Intermediate-Assessment/data/raw/transactions.csv
+2026-08-30 02:48:17,310 | INFO | reader | CSV read successfully: 152000 records
+2026-08-30 02:48:17,310 | INFO | __main__ | Records read for transactions: 152000
+2026-08-30 02:48:17,310 | INFO | validator | Starting dataframe validation: transactions
+2026-08-30 02:48:17,311 | INFO | validator | Schema validation passed: transactions
+2026-08-30 02:48:17,314 | WARNING | validator | Null values detected | dataset=transactions | nulls={'channel': 2953}
+2026-08-30 02:48:17,315 | INFO | validator | No completely empty records: transactions
+2026-08-30 02:48:17,316 | INFO | validator | Validation PASSED: transactions
+2026-08-30 02:48:17,316 | INFO | __main__ | Validation result for transactions: {'dataset': 'transactions', 'records': 152000, 'columns': 7, 'schema_valid': True, 'null_counts': {'channel': 2953}, 'empty_records': 0, 'is_valid': True}
+2026-08-30 02:48:17,454 | INFO | __main__ | Records written for transactions: 152000
+2026-08-30 02:48:17,455 | INFO | __main__ | Ingestion metrics: IngestionMetrics(dataset='transactions', records_read=152000, records_written=152000, processing_time_seconds=0.41357946395874023, status='SUCCESS', timestamp='2026-08-30T02:48:17.455182')
+2026-08-30 02:48:17,455 | INFO | __main__ | Ingestion completed successfully: /home/puru-khedre/Desktop/Intermediate-Assessment/data/bronze/transactions/transactions.parquet
+2026-08-30 02:48:17,456 | INFO | __main__ | Starting ingestion: logs
+2026-08-30 02:48:17,456 | INFO | __main__ | Reading dataset: logs
+2026-08-30 02:48:17,456 | INFO | reader | Reading JSON file: /home/puru-khedre/Desktop/Intermediate-Assessment/data/logs/app_logs.json
+2026-08-30 02:48:45,792 | INFO | reader | JSON read successfully: 1 records
+2026-08-30 02:48:45,793 | INFO | __main__ | Records read for logs: 1
+2026-08-30 02:48:45,793 | INFO | validator | Starting dataframe validation: logs
+2026-08-30 02:48:45,799 | INFO | validator | Schema validation passed: logs
+2026-08-30 02:48:45,846 | INFO | validator | No null values found: logs
+2026-08-30 02:48:45,863 | INFO | validator | No completely empty records: logs
+2026-08-30 02:48:45,864 | INFO | validator | Validation PASSED: logs
+2026-08-30 02:48:45,865 | INFO | __main__ | Validation result for logs: {'dataset': 'logs', 'records': 1, 'columns': 100000, 'schema_valid': True, 'null_counts': {}, 'empty_records': 0, 'is_valid': True}
+2026-08-30 02:49:22,733 | INFO | __main__ | Records written for logs: 1
+2026-08-30 02:49:22,734 | INFO | __main__ | Ingestion metrics: IngestionMetrics(dataset='logs', records_read=1, records_written=1, processing_time_seconds=65.27805757522583, status='SUCCESS', timestamp='2026-08-30T02:49:22.734119')
+2026-08-30 02:49:22,734 | INFO | __main__ | Ingestion completed successfully: /home/puru-khedre/Desktop/Intermediate-Assessment/data/bronze/logs/logs.parquet
+2026-08-30 02:49:22,781 | INFO | __main__ | ========== INGESTION SUMMARY ==========
+2026-08-30 02:49:22,781 | INFO | __main__ | customers | status=SUCCESS | read=60000 | written=60000
+2026-08-30 02:49:22,781 | INFO | __main__ | products | status=SUCCESS | read=5000 | written=5000
+2026-08-30 02:49:22,781 | INFO | __main__ | transactions | status=SUCCESS | read=152000 | written=152000
+2026-08-30 02:49:22,781 | INFO | __main__ | logs | status=SUCCESS | read=1 | written=1
+2026-08-30 02:49:22,781 | INFO | __main__ | ========== INGESTION PIPELINE COMPLETED ==========
+2026-08-30 02:54:28,336 | INFO | __main__ | ========== INGESTION PIPELINE STARTED ==========
+2026-08-30 02:54:28,337 | INFO | __main__ | Starting ingestion: customers
+2026-08-30 02:54:28,337 | INFO | __main__ | Reading dataset: customers
+2026-08-30 02:54:28,337 | INFO | reader | Reading CSV file: /home/puru-khedre/Desktop/Intermediate-Assessment/data/raw/customers.csv
+2026-08-30 02:54:28,469 | INFO | reader | CSV read successfully: 60000 records
+2026-08-30 02:54:28,470 | INFO | __main__ | Records read for customers: 60000
+2026-08-30 02:54:28,470 | INFO | validator | Starting dataframe validation: customers
+2026-08-30 02:54:28,470 | INFO | validator | Schema validation passed: customers
+2026-08-30 02:54:28,472 | WARNING | validator | Null values detected | dataset=customers | nulls={'effective_to': 55000}
+2026-08-30 02:54:28,473 | INFO | validator | No completely empty records: customers
+2026-08-30 02:54:28,474 | INFO | validator | Validation PASSED: customers
+2026-08-30 02:54:28,474 | INFO | __main__ | Validation result for customers: {'dataset': 'customers', 'records': 60000, 'columns': 7, 'schema_valid': True, 'null_counts': {'effective_to': 55000}, 'empty_records': 0, 'is_valid': True}
+2026-08-30 02:54:28,533 | INFO | __main__ | Records written for customers: 60000
+2026-08-30 02:54:28,533 | INFO | __main__ | Ingestion metrics: IngestionMetrics(dataset='customers', records_read=60000, records_written=60000, processing_time_seconds=0.19629573822021484, status='SUCCESS', timestamp='2026-08-30T02:54:28.533544')
+2026-08-30 02:54:28,533 | INFO | __main__ | Ingestion completed successfully: /home/puru-khedre/Desktop/Intermediate-Assessment/data/bronze/customers/customers.parquet
+2026-08-30 02:54:28,533 | INFO | __main__ | Starting ingestion: products
+2026-08-30 02:54:28,534 | INFO | __main__ | Reading dataset: products
+2026-08-30 02:54:28,534 | INFO | reader | Reading CSV file: /home/puru-khedre/Desktop/Intermediate-Assessment/data/raw/products.csv
+2026-08-30 02:54:28,542 | INFO | reader | CSV read successfully: 5000 records
+2026-08-30 02:54:28,542 | INFO | __main__ | Records read for products: 5000
+2026-08-30 02:54:28,542 | INFO | validator | Starting dataframe validation: products
+2026-08-30 02:54:28,543 | INFO | validator | Schema validation passed: products
+2026-08-30 02:54:28,543 | INFO | validator | No null values found: products
+2026-08-30 02:54:28,544 | INFO | validator | No completely empty records: products
+2026-08-30 02:54:28,544 | INFO | validator | Validation PASSED: products
+2026-08-30 02:54:28,544 | INFO | __main__ | Validation result for products: {'dataset': 'products', 'records': 5000, 'columns': 4, 'schema_valid': True, 'null_counts': {}, 'empty_records': 0, 'is_valid': True}
+2026-08-30 02:54:28,553 | INFO | __main__ | Records written for products: 5000
+2026-08-30 02:54:28,553 | INFO | __main__ | Ingestion metrics: IngestionMetrics(dataset='products', records_read=5000, records_written=5000, processing_time_seconds=0.019730567932128906, status='SUCCESS', timestamp='2026-08-30T02:54:28.553668')
+2026-08-30 02:54:28,553 | INFO | __main__ | Ingestion completed successfully: /home/puru-khedre/Desktop/Intermediate-Assessment/data/bronze/products/products.parquet
+2026-08-30 02:54:28,554 | INFO | __main__ | Starting ingestion: transactions
+2026-08-30 02:54:28,554 | INFO | __main__ | Reading dataset: transactions
+2026-08-30 02:54:28,554 | INFO | reader | Reading CSV file: /home/puru-khedre/Desktop/Intermediate-Assessment/data/raw/transactions.csv
+2026-08-30 02:54:28,765 | INFO | reader | CSV read successfully: 152000 records
+2026-08-30 02:54:28,766 | INFO | __main__ | Records read for transactions: 152000
+2026-08-30 02:54:28,766 | INFO | validator | Starting dataframe validation: transactions
+2026-08-30 02:54:28,766 | INFO | validator | Schema validation passed: transactions
+2026-08-30 02:54:28,768 | WARNING | validator | Null values detected | dataset=transactions | nulls={'channel': 2953}
+2026-08-30 02:54:28,770 | INFO | validator | No completely empty records: transactions
+2026-08-30 02:54:28,770 | INFO | validator | Validation PASSED: transactions
+2026-08-30 02:54:28,770 | INFO | __main__ | Validation result for transactions: {'dataset': 'transactions', 'records': 152000, 'columns': 7, 'schema_valid': True, 'null_counts': {'channel': 2953}, 'empty_records': 0, 'is_valid': True}
+2026-08-30 02:54:28,874 | INFO | __main__ | Records written for transactions: 152000
+2026-08-30 02:54:28,874 | INFO | __main__ | Ingestion metrics: IngestionMetrics(dataset='transactions', records_read=152000, records_written=152000, processing_time_seconds=0.3204162120819092, status='SUCCESS', timestamp='2026-08-30T02:54:28.874564')
+2026-08-30 02:54:28,874 | INFO | __main__ | Ingestion completed successfully: /home/puru-khedre/Desktop/Intermediate-Assessment/data/bronze/transactions/transactions.parquet
+2026-08-30 02:54:28,875 | INFO | __main__ | Starting ingestion: logs
+2026-08-30 02:54:28,875 | INFO | __main__ | Reading dataset: logs
+2026-08-30 02:54:28,875 | INFO | reader | Reading JSON file: /home/puru-khedre/Desktop/Intermediate-Assessment/data/logs/app_logs.json
+2026-08-30 02:55:01,109 | INFO | reader | JSON read successfully: 1 records
+2026-08-30 02:55:01,109 | INFO | __main__ | Records read for logs: 1
+2026-08-30 02:55:01,110 | INFO | validator | Starting dataframe validation: logs
+2026-08-30 02:55:01,115 | INFO | validator | Schema validation passed: logs
+2026-08-30 02:55:01,157 | INFO | validator | No null values found: logs
+2026-08-30 02:55:01,171 | INFO | validator | No completely empty records: logs
+2026-08-30 02:55:01,171 | INFO | validator | Validation PASSED: logs
+2026-08-30 02:55:01,172 | INFO | __main__ | Validation result for logs: {'dataset': 'logs', 'records': 1, 'columns': 100000, 'schema_valid': True, 'null_counts': {}, 'empty_records': 0, 'is_valid': True}
+2026-08-30 02:55:38,968 | INFO | __main__ | Records written for logs: 1
+2026-08-30 02:55:38,969 | INFO | __main__ | Ingestion metrics: IngestionMetrics(dataset='logs', records_read=1, records_written=1, processing_time_seconds=70.093909740448, status='SUCCESS', timestamp='2026-08-30T02:55:38.968964')
+2026-08-30 02:55:38,969 | INFO | __main__ | Ingestion completed successfully: /home/puru-khedre/Desktop/Intermediate-Assessment/data/bronze/logs/logs.parquet
+2026-08-30 02:55:39,015 | INFO | __main__ | ========== INGESTION SUMMARY ==========
+2026-08-30 02:55:39,015 | INFO | __main__ | customers | status=SUCCESS | read=60000 | written=60000
+2026-08-30 02:55:39,015 | INFO | __main__ | products | status=SUCCESS | read=5000 | written=5000
+2026-08-30 02:55:39,015 | INFO | __main__ | transactions | status=SUCCESS | read=152000 | written=152000
+2026-08-30 02:55:39,015 | INFO | __main__ | logs | status=SUCCESS | read=1 | written=1
+2026-08-30 02:55:39,015 | INFO | __main__ | ========== INGESTION PIPELINE COMPLETED ==========
